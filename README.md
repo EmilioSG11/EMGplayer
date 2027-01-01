@@ -205,6 +205,7 @@ projects. The full terms are supplied with the product.
 - **VAST advertising:** optional VAST video ads with preroll, midroll, postroll,
   ad pods, skip offsets, and advertiser details. The integration is disabled by
   default and does not execute VPAID JavaScript creatives.
+- **Video.js IMA plugin:** included for integrating Google IMA advertising.
 - **Keyboard shortcuts and time accessibility:** included plugins for keyboard
   interaction and accessible time navigation.
 

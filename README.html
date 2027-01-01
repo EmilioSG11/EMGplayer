@@ -1,0 +1,231 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMGplayer</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    img { max-width: 100%; height: auto; }
+    table { border-collapse: collapse; display: block; overflow-x: auto; margin: 1rem 0; }
+    th, td { border: 1px solid #8886; padding: .5rem .75rem; text-align: left; vertical-align: top; }
+    th { background: #8882; }
+    blockquote { border-left: 4px solid #8888; margin: 1rem 0; padding: .25rem 1rem; }
+    code { padding: .1rem .3rem; background: #8883; border-radius: .25rem; }
+    a { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<h1>EMGplayer</h1>
+<p><img src="images/cover.png" alt="EMGplayer cover"></p>
+<h2>Purchase</h2>
+<p>Choose a store to purchase an authorized copy.</p>
+<table><thead><tr><th>Store</th><th>Purchase</th></tr></thead><tbody>
+<tr><td>Ko-fi</td><td><a href="https://ko-fi.com/s/68338e3f2d"><img src="https://img.shields.io/badge/Ko--fi-Buy%20on%20Ko--fi-FF5E5B?logo=ko-fi&amp;logoColor=white" alt="Buy on Ko-fi"></a></td></tr>
+<tr><td>Gumroad</td><td><a href="https://emiliosg11.gumroad.com/l/emgplayer"><img src="https://img.shields.io/badge/Gumroad-Buy%20on%20Gumroad-36A9AE?logo=gumroad&amp;logoColor=white" alt="Buy on Gumroad"></a></td></tr>
+</tbody></table>
+<p>The purchase includes the complete EMGplayer source code for the licensed buyer. The included license allows personal and commercial use and white-label customization in projects the buyer owns or develops for clients. It does not allow selling EMGplayer itself as a separate product. A developer may sell their own website, application, or service that integrates EMGplayer, and may deliver that project to a company or client. If the project handoff requires source-code access, the developer may provide the EMGplayer source as part of that same project. This is not a resale of EMGplayer: the company or client may use the source only to operate, maintain, and modify that delivered project, and may not extract, resell, relicense, or redistribute EMGplayer as a separate product.</p>
+<p>The license includes one year of limited email support and eligibility for the next three major EMGplayer updates. No release schedule is promised. Review the full license supplied with the product before use.</p>
+<h3>A player shaped by years of experimenting with video on the web</h3>
+<p>For the last two years I haven't released updates for my other player projects, <strong><a href="https://github.com/EmilioSG11/video.js-luxmty-player-skin">Luxmty</a></strong> and <strong><a href="https://github.com/EmilioSG11/videojs-cosmos-skin">Cosmos</a></strong>. I'm back with <strong><a href="https://github.com/EmilioSG11/EMGplayer">EMGplayer</a></strong>, a new project and a substantial rebuild of the player experience I wanted to make next.</p>
+<p>EMGplayer is built on Video.js 8, but the work goes well beyond changing a stylesheet. The interface, controls, menus, playlist, mobile interactions, icons, and supporting plugins have been brought together into a player that can be adapted to a project rather than left looking like a default install.</p>
+<p>Take a look at the player: <a href="https://emiliosg11.github.io/emg-player.io/">EMGplayer live demo</a>.</p>
+<blockquote><strong>EMGplayer is a commercial product.</strong> An authorized purchase includes the complete EMGplayer source code for the license holder, for personal or commercial projects and white-label deployments, under the license supplied with the product.</blockquote>
+<h2>The player</h2>
+<p>EMGplayer brings playback, navigation, settings, and video information into a single responsive interface. The control bar is configurable: controls can be enabled, removed, and reordered, so an implementation can keep the buttons it needs and leave out the rest.</p>
+<p>The included control-bar options cover:</p>
+<ul>
+<li>Play, pause, replay, volume, fullscreen, and Picture-in-Picture.</li>
+<li>Forward and backward skip buttons, with configurable placement in the control bar or as on-video overlay controls.</li>
+<li>Previous and next playlist navigation.</li>
+<li>Current time, remaining time, divider, duration, live status, and seek-to-live controls.</li>
+<li>Progress bar and current-chapter display.</li>
+<li>Playback speed, chapter navigation, audio descriptions, captions, subtitles, audio tracks, and the settings menu.</li>
+<li>Optional player logo, frame capture, and download buttons.</li>
+</ul>
+<p>Time readouts can be shown around the progress bar and adjusted separately for desktop and mobile layouts. The control bar can be rearranged without changing the player code. Buttons, text, icons, tooltips, and touch effects have additional configuration options.</p>
+<h2>Timeline, chapters, and previews</h2>
+<p>The timeline is more than a seek bar. It can show chapter markers, the current chapter, and thumbnail previews while the viewer browses through a video. Preview images can come from WebVTT storyboard files and sprite sheets; chapter thumbnails can be provided separately.</p>
+<p>Included timeline and navigation features:</p>
+<ul>
+<li>Smooth seeking and configurable scrubbing behavior for desktop and touch devices.</li>
+<li>Optional time displays along the progress bar, with separate desktop and mobile visibility settings.</li>
+<li>WebVTT chapter markers and chapter navigation in the player settings.</li>
+<li>A current-chapter label that can be placed with the progress bar or in the control bar.</li>
+<li>Storyboard previews while seeking, including mobile fullscreen support.</li>
+<li>Chapter thumbnail support and scripts for generating storyboard and chapter images.</li>
+<li>Skip Intro buttons that appear during a configured intro range.</li>
+</ul>
+<p>Storyboards and chapter images are optional; they are only needed for projects that want timeline previews or chapter artwork.</p>
+<h2>Playback and media</h2>
+<p>The player uses Video.js 8 and its HTML5 playback stack, with the included Video.js HTTP Streaming integration for adaptive streaming. It also includes YouTube playback integration. Actual playback capabilities depend on the source, browser, device, and the services used to deliver the media.</p>
+<p>Available playback features include:</p>
+<ul>
+<li>HTML5 media playback and YouTube integration.</li>
+<li>HLS and DASH playback through the Video.js streaming stack, where supported by the media and browser.</li>
+<li>Adaptive quality selection and a manual quality menu, with resolution labels when available.</li>
+<li>Playback speed controls with configurable values and display choices, including a slider with preset buttons or a list.</li>
+<li>Subtitle, caption, audio-track, and audio-description selection.</li>
+<li>Live playback UI, live indicators, and a seek-to-live action.</li>
+<li>Resume playback that saves and restores positions in the current browser for supported sources.</li>
+<li>Configurable preload, playback, buffering, and quality-change behavior.</li>
+</ul>
+<h2>Playlist and video information</h2>
+<p>The built-in playlist UI adapts to the available space and can use horizontal or vertical layouts. Playlist entries can include sources, a thumbnail, description, author, tracks, chapters, preview assets, and other per-video details.</p>
+<p>The playlist supports:</p>
+<ul>
+<li>Previous and next video navigation.</li>
+<li>Configurable autoplay delay and behavior when selecting an item.</li>
+<li>Responsive layouts and aspect-ratio-aware cards.</li>
+<li>Optional descriptions, author names, video IDs, and live indicators.</li>
+<li>Resume frames for videos with saved playback positions.</li>
+<li>Title-bar updates using the selected video's name, description, and author.</li>
+<li>Per-item intro ranges and preview/chapter assets.</li>
+</ul>
+<p>The player can also be configured for direct playback without the playlist. See the setup guide for the two configuration paths.</p>
+<h2>Settings, sharing, and context menu</h2>
+<p>The settings menu groups playback choices in one place. Its sections can be reordered and include:</p>
+<ul>
+<li>Autoplay.</li>
+<li>Audio descriptions.</li>
+<li>Video quality.</li>
+<li>Subtitles and captions.</li>
+<li>Audio tracks.</li>
+<li>Playback speed, shown as a slider or list.</li>
+<li>Sleep timer.</li>
+<li>Chapters.</li>
+<li>Sharing.</li>
+</ul>
+<p>The context menu can include player controls, video information, keyboard shortcuts, social links, a logo, and custom footer or attribution content. Buttons and menu sections can be hidden or configured. Sharing options include social networks and a copy-link action.</p>
+<h2>Designed for touch and different screens</h2>
+<p>The layout responds to player size and supports configurable responsive breakpoints. The project includes mobile-specific controls and behavior rather than just scaling down the desktop layout:</p>
+<ul>
+<li>Touch-friendly controls and optional ripple and play/seek animations.</li>
+<li>Double-tap seeking and on-video overlay controls.</li>
+<li>Pinch-to-zoom for mobile fullscreen playback.</li>
+<li>Optional landscape orientation when entering fullscreen through the player.</li>
+<li>Configurable mobile time controls and scrubbing behavior.</li>
+<li>A custom context menu for touch, with optional long-press behavior and temporary playback-speed interaction.</li>
+<li>Fullscreen layout adjustments and seek previews on supported mobile devices.</li>
+</ul>
+<h2>Branding, appearance, and localization</h2>
+<p>EMGplayer includes a custom skin and an SVG icon sprite. The icon map can be changed, and the SVG source icons can be replaced or extended as part of the build. The player can also be adapted to a site's identity:</p>
+<ul>
+<li>A logo over the video and a separate logo in the control bar.</li>
+<li>Logo image, link, size, position, opacity, and fullscreen sizing options.</li>
+<li>Configurable title bar with title, description, and author.</li>
+<li>Custom control ordering, icon mappings, labels, and interface behavior.</li>
+<li>Context-menu branding, company details, social links, and attribution.</li>
+<li>Translation resources in the <code>lang/</code> directory.</li>
+</ul>
+<p>White-label use is included in the license for the buyer's own projects and client work. Selling a finished project or service that includes EMGplayer is allowed; selling EMGplayer itself as a separate product is not. If the client receives source code with the finished project, that access is limited to that project and does not transfer EMGplayer ownership or allow reuse in unrelated projects. The full terms are supplied with the product.</p>
+<h2>Extra tools and integrations</h2>
+<ul>
+<li><strong>Frame capture:</strong> save the current video frame as an image.</li>
+<li><strong>Download control:</strong> provide a download button for the media source.</li>
+<li><strong>Sleep timer:</strong> stop playback after a selected duration, with configurable fade and time-extension behavior.</li>
+<li><strong>Autoplay prompt:</strong> show a prompt when muted playback is needed.</li>
+<li><strong>Error display:</strong> customized messages, images, and retry action for common playback errors.</li>
+<li><strong>Poster time:</strong> display time information over the poster where configured.</li>
+<li><strong>VAST advertising:</strong> optional VAST video ads with preroll, midroll, postroll, ad pods, skip offsets, and advertiser details. The integration is disabled by default and does not execute VPAID JavaScript creatives.</li>
+<li><strong>Keyboard shortcuts and time accessibility:</strong> included plugins for keyboard interaction and accessible time navigation.</li>
+</ul>
+<h2>Full feature catalog</h2>
+<p>This is the full inventory of player-facing features and plugins included in EMGplayer. Some items are optional or depend on the browser, media source, and configuration.</p>
+<h3>Player layout and controls</h3>
+<table><thead><tr><th>Feature</th><th>Included behavior</th></tr></thead><tbody>
+<tr><td>Responsive player</td><td>Fluid and fill layouts, configurable responsive breakpoints, and layout updates on resize, orientation change, and fullscreen changes.</td></tr>
+<tr><td>Configurable control bar</td><td>Select and reorder built-in and custom controls, including playback, playlist navigation, time, live, chapters, tracks, settings, logos, capture, and download.</td></tr>
+<tr><td>Time controls</td><td>Current time, remaining time, duration, and time divider; configure whether times appear by the progress bar, on desktop, or on mobile.</td></tr>
+<tr><td>Seeking and skip controls</td><td>Smooth seeking, configurable forward/backward intervals, skip buttons in the control bar or over the video, and accumulated seek indicators.</td></tr>
+<tr><td>Overlay controls</td><td>On-video previous, backward, play/pause, forward, and next controls; configurable desktop overlay and mobile double-tap seeking.</td></tr>
+<tr><td>Core playback actions</td><td>Play, pause, replay, mute, volume, fullscreen, and Picture-in-Picture controls.</td></tr>
+<tr><td>Live controls</td><td>Video.js live UI, live status, live labels, and a seek-to-live control for supported streams.</td></tr>
+<tr><td>Button presentation</td><td>Configurable control text, tooltip decoration, SVG icons, mobile ripple effects, and play/seek animations.</td></tr>
+<tr><td>Loading state</td><td>Custom SVG loading spinner.</td></tr>
+</tbody></table>
+<h3>Playback, tracks, and quality</h3>
+<table><thead><tr><th>Feature</th><th>Included behavior</th></tr></thead><tbody>
+<tr><td>Playback sources</td><td>HTML5 playback and YouTube tech integration, including YouTube privacy-enhanced mode and inline playback options.</td></tr>
+<tr><td>Streaming</td><td>Video.js HTTP Streaming (VHS) support for HLS and DASH where the source and browser support it.</td></tr>
+<tr><td>Adaptive quality</td><td>Configurable adaptive-bitrate behavior, initial rendition selection, and smooth or fast quality switching.</td></tr>
+<tr><td>Quality menus</td><td>Manual quality-level menu, an Auto selection, resolution labels, and configurable placement of Auto in the list.</td></tr>
+<tr><td>Source selector</td><td>Switch between supplied source entries and retain the current playback position when changing sources where possible.</td></tr>
+<tr><td>Playback speed</td><td>Configurable playback-rate choices; the settings menu can show a list or a slider with adjustment buttons and preset pills.</td></tr>
+<tr><td>Captions and subtitles</td><td>Caption/subtitle track selection, track toggling, text-track settings, and configurable subtitle visibility while dialogs are open.</td></tr>
+<tr><td>Audio tracks</td><td>Audio-track selection and audio-description selection in the control bar and settings menu.</td></tr>
+<tr><td>Keyboard operation</td><td>Shortcuts for play/pause, seeking, volume, mute, subtitles, fullscreen, start/end, timeline percentage seeking, playlist previous/next, and Picture-in-Picture. Shortcuts can be enabled or disabled in the context menu.</td></tr>
+<tr><td>Accessible time controls</td><td>Screen-reader labels for current time, duration, remaining time, and progress, including live-stream descriptions.</td></tr>
+</tbody></table>
+<h3>Playlist and video navigation</h3>
+<table><thead><tr><th>Feature</th><th>Included behavior</th></tr></thead><tbody>
+<tr><td>Playlist layouts</td><td>Responsive horizontal or vertical playlist layouts, including mobile layout selection and aspect-ratio-aware cards.</td></tr>
+<tr><td>Playlist cards</td><td>Thumbnail, title, description, author, video ID, current-playback progress, quality badge, duration, and live status where available.</td></tr>
+<tr><td>Playlist visibility</td><td>Expand/collapse the playlist and adapt the player layout to the selected layout.</td></tr>
+<tr><td>Item selection</td><td>Configure whether selecting a playlist entry starts playback immediately.</td></tr>
+<tr><td>Previous/next</td><td>Navigate from the player controls, video overlay, or keyboard shortcuts.</td></tr>
+<tr><td>Up Next</td><td>Show the upcoming video's title, image, description, and countdown, with options to watch now, cancel, or close the prompt.</td></tr>
+<tr><td>Playlist autoplay</td><td>Configure the delay before advancing; the player also handles the final-item replay state.</td></tr>
+<tr><td>Resume playback</td><td>Save and restore playback position per source in the current browser for supported media. Playlist cards can show a resume frame.</td></tr>
+<tr><td>Skip Intro</td><td>Configure intro ranges on a playlist item or source, use a direct-playback fallback, and show the button only while the playhead is in the range.</td></tr>
+<tr><td>YouTube entries</td><td>Identify YouTube items in the playlist with a YouTube badge.</td></tr>
+</tbody></table>
+<h3>Progress bar, chapters, and previews</h3>
+<table><thead><tr><th>Feature</th><th>Included behavior</th></tr></thead><tbody>
+<tr><td>Chapter tracks</td><td>Read WebVTT chapter tracks, show chapter markers, navigate chapters, and display the current chapter.</td></tr>
+<tr><td>Chapter display</td><td>Place the current-chapter label with the progress bar or in the control bar.</td></tr>
+<tr><td>Chapter thumbnails</td><td>Show a chapter-associated thumbnail and generate chapter images with the included script.</td></tr>
+<tr><td>Storyboard previews</td><td>Show frame previews while seeking using WebVTT and a thumbnail sprite; includes a mobile progress tooltip.</td></tr>
+<tr><td>Automatic storyboard lookup</td><td>Optionally discover storyboard assets for supported local sources; explicit VTT and sprite paths are available for other sources.</td></tr>
+<tr><td>Storyboard generation</td><td>Generate WebVTT and sprite images with the included script and FFmpeg/ffprobe.</td></tr>
+<tr><td>Title bar</td><td>Show the selected video's title, description, and author; optionally hide it while the viewer interacts with the progress bar.</td></tr>
+<tr><td>Poster duration</td><td>Display video duration or live status over the poster when available.</td></tr>
+</tbody></table>
+<h3>Menus, sharing, and video information</h3>
+<table><thead><tr><th>Feature</th><th>Included behavior</th></tr></thead><tbody>
+<tr><td>Settings menu</td><td>Reorder sections for autoplay, audio descriptions, quality, subtitles, audio, speed, sleep timer, chapters, and sharing.</td></tr>
+<tr><td>Speed settings</td><td>Use a rate list or slider, choose slider presets, and configure the order in which rates are displayed.</td></tr>
+<tr><td>Quality settings</td><td>Choose a quality level or Auto; show the selected quality in the settings button.</td></tr>
+<tr><td>Subtitle settings</td><td>Open text-track settings and configure playback behavior while subtitle settings or mobile settings are open.</td></tr>
+<tr><td>Share menu</td><td>Share the current page through Facebook, Messenger, Instagram, WhatsApp, X/Twitter, Reddit, or LinkedIn, or copy the link.</td></tr>
+<tr><td>Custom context menu</td><td>Open a branded menu with play/pause, mute, fullscreen, video information, shortcuts, and social links. Configure its header, footer, logo, links, and actions.</td></tr>
+<tr><td>Video information</td><td>Show video, playback, network, and player details, including codecs, resolution, frame rate, viewport, dropped frames, duration, current time, buffering, ready state, volume, and player versions.</td></tr>
+<tr><td>Connection diagnostics</td><td>Display available bandwidth, estimated download speed, buffer health, connection type, and live latency when those values can be determined.</td></tr>
+<tr><td>Context-menu date and time</td><td>Configure date/time formatting and time zone for the video information view.</td></tr>
+<tr><td>Hotkey reference</td><td>Show the available keyboard shortcuts and a control for turning shortcuts on or off.</td></tr>
+</tbody></table>
+<h3>Touch, mobile, and fullscreen</h3>
+<table><thead><tr><th>Feature</th><th>Included behavior</th></tr></thead><tbody>
+<tr><td>Mobile seeking</td><td>Double-tap on the video to seek and display the seek direction and accumulated time.</td></tr>
+<tr><td>Long press</td><td>Open the mobile context menu or use the optional press-and-hold fast-play interaction with a lock/unlock gesture.</td></tr>
+<tr><td>Pinch zoom</td><td>Zoom and pan landscape fullscreen video on mobile; show the zoom state and restore the original view when leaving the supported mode.</td></tr>
+<tr><td>Fullscreen gestures</td><td>Enter fullscreen with an upward swipe on supported mobile devices.</td></tr>
+<tr><td>Orientation</td><td>Optionally request landscape orientation when entering fullscreen from the player controls; restore orientation on exit.</td></tr>
+<tr><td>Touch scrubbing</td><td>Configure when mobile scrubbing seeks and whether desktop playback continues while scrubbing.</td></tr>
+<tr><td>Fullscreen layout</td><td>Recalculate responsive layout and controls for mobile landscape and other fullscreen sizes.</td></tr>
+</tbody></table>
+<h3>Branding, errors, and integrations</h3>
+<table><thead><tr><th>Feature</th><th>Included behavior</th></tr></thead><tbody>
+<tr><td>Video logo</td><td>Configure image, link, position, size, opacity, fullscreen dimensions, and visibility behavior.</td></tr>
+<tr><td>Control-bar logo</td><td>Add a separately sized and linked logo to the control bar.</td></tr>
+<tr><td>White-label styling</td><td>Customize Sass skin, CSS variables, SVG artwork, icon mappings, text, logos, and context-menu branding.</td></tr>
+<tr><td>Localization</td><td>Translation resources for Arabic, Bengali, Chinese, Croatian, Dutch, English, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Turkish, and Vietnamese; the player can use browser language preferences.</td></tr>
+<tr><td>Error display</td><td>Localized error-specific title, description, and image, with retry and next-video actions where available.</td></tr>
+<tr><td>Screen capture</td><td>Capture the current frame and configure output name, image type, and quality.</td></tr>
+<tr><td>Download</td><td>Add a download control and configure its label and filename.</td></tr>
+<tr><td>Sleep timer</td><td>Select a timer duration, extend it, and configure the ending fade.</td></tr>
+<tr><td>Muted-autoplay prompt</td><td>Show an optional prompt to start playback muted.</td></tr>
+<tr><td>VAST ads</td><td>Optional VAST video ads with preroll, midroll, postroll, ad pods, skip offsets, progress indicators, and advertiser branding. Disabled by default; VPAID JavaScript creatives are not executed.</td></tr>
+<tr><td>Plugin-based setup</td><td>Configure the player and plugins from source options; use the playlist or configure direct playback.</td></tr>
+</tbody></table>
+<h2>Bonus included</h2>\n<p>The ZIP also includes five funny raccoon images that can be used as custom error images in the player.</p>\n<h2>Screenshots</h2>
+<p><img src="images/playlist.png" alt="EMGplayer screenshot 0"> <img src="images/image-1.png" alt="EMGplayer screenshot 1"> <img src="images/image-2.png" alt="EMGplayer screenshot 2"> <img src="images/image-3.png" alt="EMGplayer screenshot 3"> <img src="images/image-4.png" alt="EMGplayer screenshot 4"> <img src="images/image-5.png" alt="EMGplayer screenshot 5"> <img src="images/image-6.png" alt="EMGplayer screenshot 6"> <img src="images/image-7.png" alt="EMGplayer screenshot 7"> <img src="images/image-8.png" alt="EMGplayer screenshot 8"> <img src="images/image-9.png" alt="EMGplayer screenshot 9"> <img src="images/image-10.png" alt="EMGplayer screenshot 10"> <img src="images/image-11.png" alt="EMGplayer screenshot 11"> <img src="images/image-12.png" alt="EMGplayer screenshot 12"></p>
+<h2>Buy</h2>
+<p><a href="https://ko-fi.com/s/68338e3f2d"><img src="https://img.shields.io/badge/Ko--fi-Buy%20on%20Ko--fi-FF5E5B?logo=ko-fi&amp;logoColor=white" alt="Buy on Ko-fi"></a> <a href="https://emiliosg11.gumroad.com/l/emgplayer"><img src="https://img.shields.io/badge/Gumroad-Buy%20on%20Gumroad-36A9AE?logo=gumroad&amp;logoColor=white" alt="Buy on Gumroad"></a></p>
+<h2>Links</h2>
+<ul>
+<li><a href="LICENSE">License</a></li>
+</ul>
+</body>
+</html>
